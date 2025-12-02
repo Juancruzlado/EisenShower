@@ -1,0 +1,11 @@
+#!/bin/sh
+# Example launcher script for eisenshower
+# Customize NOTES_DIR to point to your notes directory
+
+NOTES_DIR="${EISENSHOWER_NOTES_DIR:-$HOME/notes}"
+
+# Create notes dir if it doesn't exist
+mkdir -p "$NOTES_DIR"
+
+# Launch eisenshower with the notes directory
+exec "$(dirname "$0")/eisenshower" -d "$NOTES_DIR"
